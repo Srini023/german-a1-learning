@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Tests, vocabulary and progress
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install pytest ruff
+      - name: Lint
+        run: ruff check tools
+      - name: Unit tests
+        run: python -m pytest -q tools
+      - name: Validate vocabulary
+        run: python tools/validate_vocab.py vocab.csv
+      - name: Progress table and chart are up to date
+        run: python tools/progress.py --check

@@ -12,7 +12,7 @@ on every push.
 ## Progress
 
 <!-- progress:start -->
-**Words learned:** 21  |  **Weekly tests taken:** 0  |  **Target:** 75% overall, 70% per section
+**Words learned:** 28  |  **Weekly tests taken:** 0  |  **Target:** 75% overall, 70% per section
 
 _No weekly tests yet._
 
